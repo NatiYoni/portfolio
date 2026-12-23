@@ -13,9 +13,9 @@ export default function Home() {
       <Navbar />
       <main id="main" className="flex-1">
         <Hero />
+        <Projects />
         <About />
         <Skills />
-        <Projects />
         <CompetitiveProgramming />
         <Contact />
       </main>
