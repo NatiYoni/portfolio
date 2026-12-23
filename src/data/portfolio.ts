@@ -245,6 +245,7 @@ export const projects: Project[] = [
       "A Go service that delivers webhooks even when an endpoint goes offline. PostgreSQL stores the event and queues its deliveries in one transaction. Workers retry failed attempts and keep a history for replay.",
     tech: ["Go", "PostgreSQL", "Docker", "GitHub Actions"],
     repo: "https://github.com/NatiYoni/hookline",
+    live: "https://hookline-demo.onrender.com",
   },
   {
     name: "Coffee Quality Intelligence",
