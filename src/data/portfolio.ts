@@ -235,7 +235,7 @@ export const projects: Project[] = [
     live: "https://stockflow-erp-delta.vercel.app",
     featured: true,
     screenshot: {
-      src: "https://raw.githubusercontent.com/NatiYoni/stockflow-erp/8e586b530de71c68e26e1accbd97dd4dbc0ad3d4/docs/screenshots/dashboard.png",
+      src: "/work/stockflow.webp",
       alt: "StockFlow dashboard showing inventory and recent stock movements",
     },
   },
