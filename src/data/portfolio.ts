@@ -125,7 +125,7 @@ export const hero = {
   // These rotate in the hero headline. The first one is also the static
   // fallback when the visitor prefers reduced motion. Keep them short so they
   // fit on one line on a phone.
-  roles: ["Backend developer", "Competitive programmer", "Go & Django engineer", "Problem solver"],
+  roles: ["Full-stack developer", "Backend engineer", "Competitive programmer", "Problem solver"],
   intro:
     "I build clean, well-structured backends in Go and Django, and I keep my thinking sharp on Codeforces and LeetCode.",
   primaryCta: { label: "View projects", href: "#projects" },
@@ -162,7 +162,7 @@ export const about = {
   paragraphs: [
     "I'm Natnael, a backend developer from Ethiopia. I like the parts of software most people never see: the data model, the API contract, the job that quietly runs at 3 a.m. Most of my recent work is in Go with Gin and Python with Django, backed by PostgreSQL or MySQL.",
     "Competitive programming is how I stay sharp. Hundreds of problems on Codeforces and LeetCode taught me to reason about complexity before writing a line of code, and to keep a well-tested toolkit. My C++ template library came out of that habit.",
-    "Away from the judge, I've built a Flutter safety app with a Go backend, a machine learning system that grades Ethiopian coffee, and a monitoring system for mining hazards. I'm happiest when a system is simple to reason about and boring to operate.",
+    "Away from the judge, I've built an ERP for small manufacturers, a webhook delivery service in Go, a machine learning system that grades Ethiopian coffee, and an offline-first Android app for health workers. I'm happiest when a system is simple to reason about and boring to operate.",
   ],
   facts: [
     { label: "Based in", value: "Ethiopia" },
@@ -224,32 +224,56 @@ export const skillGroups: SkillGroup[] = [
 
 export const projectsSection = {
   title: "Projects",
-  lede: "Systems I've built, from sensor pipelines to exam servers.",
+  lede: "Systems I've built, from an ERP to a webhook queue. Most of them run live.",
   githubLabel: "See everything on GitHub",
 };
 
 export const projects: Project[] = [
   {
-    name: "Mining Hazard Detection and Safety Monitoring System",
+    name: "StockFlow ERP",
     description:
-      "Clean-architecture safety platform for mines: a Go (Gin) backend collects sensor data, scores risk levels and pushes real-time alerts to a web dashboard and a cross-platform mobile app.",
-    tech: ["Go", "Gin", "TypeScript", "Clean architecture", "Real-time alerts"],
-    repo: "https://github.com/NatiYoni/Mining-Hazard-Detection-and-Safety-Monitoring-System",
+      "ERP for small manufacturers and traders: inventory with an immutable stock ledger, purchasing and sales with approvals, production runs, double-entry accounting, PDF invoices and a live dashboard fed by PostgreSQL LISTEN/NOTIFY.",
+    tech: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "WebSockets", "Playwright"],
+    repo: "https://github.com/NatiYoni/stockflow-erp",
+    live: "https://stockflow-erp-delta.vercel.app",
     featured: true,
+  },
+  {
+    name: "Hookline",
+    description:
+      "Self-hostable webhook delivery in Go: signed Standard Webhooks, a Postgres-backed queue with leases, retries with backoff, dead letters and replay, integration-tested with 90% coverage. Its demo dashboard shows a flaky endpoint being retried and a dead delivery replayed.",
+    tech: ["Go", "PostgreSQL", "Docker", "GitHub Actions"],
+    repo: "https://github.com/NatiYoni/hookline",
+  },
+  {
+    name: "Coffee Quality Intelligence",
+    description:
+      "Machine learning for Ethiopian coffee: predicts specialty cupping scores, classifies roast levels and defects from bean images and explains each prediction, behind a Go API and a Next.js app.",
+    tech: ["Python", "XGBoost", "Go", "Next.js", "Computer vision"],
+    repo: "https://github.com/NatiYoni/Coffee-quality-grading",
+    live: "https://coffee-quality-grading.vercel.app",
+  },
+  {
+    name: "GI Build Supply",
+    description:
+      "Website for a real construction-materials supplier: product catalogue for sand, gravel and aggregates, a machinery section and company pages.",
+    tech: ["React", "TypeScript", "Vite", "Tailwind CSS"],
+    repo: "https://github.com/NatiYoni/gi-build-supply",
+    live: "https://gi-build-supply.vercel.app/",
+  },
+  {
+    name: "Tena Field Assistant",
+    description:
+      "Offline-first Android app for community health visits: rule-based triage shared between Kotlin and Python, background sync with conflict resolution, and guidance search in English and Amharic.",
+    tech: ["Kotlin", "Jetpack Compose", "Room", "FastAPI"],
+    repo: "https://github.com/NatiYoni/tena-field-assistant",
   },
   {
     name: "SafeCampus",
     description:
       "Campus safety app for students: secure sign-in, real-time emergency alerts and mental-health support in a Flutter client, backed by a Go API built on Clean Architecture.",
-    tech: ["Flutter", "Dart", "Go", "Clean architecture"],
+    tech: ["Flutter", "Dart", "Go", "MongoDB"],
     repo: "https://github.com/NatiYoni/SafeCampus",
-  },
-  {
-    name: "Coffee Quality Intelligence",
-    description:
-      "Machine learning for Ethiopian coffee: predicts specialty cupping scores, classifies roast levels and defects from bean images, clusters flavour profiles and explains each prediction in plain language.",
-    tech: ["Python", "Jupyter", "Machine learning", "Computer vision"],
-    repo: "https://github.com/NatiYoni/Coffee-quality-grading",
   },
   {
     name: "Competitive Programming Templates",
@@ -257,28 +281,6 @@ export const projects: Project[] = [
       "A GNU C++17 field guide for contests: 76 tested algorithm and data-structure integrations plus a reference catalogue, assembled for ETCPC-style problem sets.",
     tech: ["C++17", "Algorithms", "Data structures"],
     repo: "https://github.com/NatiYoni/Templates-Competitive-Programming",
-  },
-  {
-    name: "Online Examination System",
-    description:
-      "Client–server exam platform in Java: teachers create and publish exams, students take them and see results, all over sockets with a MySQL database behind JDBC and a Swing UI in front.",
-    tech: ["Java", "MySQL", "JDBC", "Swing", "Sockets"],
-    repo: "https://github.com/NatiYoni/online-examination",
-  },
-  {
-    name: "GI Build Supply",
-    description:
-      "Marketing site for a construction-materials supplier: product catalogue for sand, gravel and aggregates, a machinery section and company pages, deployed on Vercel.",
-    tech: ["TypeScript", "React", "Vercel"], // TODO: verify the framework used
-    repo: "https://github.com/NatiYoni/gi-build-supply",
-    live: "https://gi-build-supply.vercel.app/",
-  },
-  {
-    name: "Felix",
-    description:
-      "C++ project with a separate front-end repository (Felix-FrontEnd).", // TODO: describe what Felix does
-    tech: ["C++"],
-    repo: "https://github.com/NatiYoni/Felix",
   },
 ];
 
