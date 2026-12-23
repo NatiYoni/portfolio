@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0a0b12;
-  --color-ink-2: #10121c;
-  --color-ink-3: #171a26;
-  --color-text: #eeecf6;
-  --color-muted: #9ea0b4;
-  --color-honey: #f6b85b;
+  --color-ink: #101214;
+  --color-ink-2: #191c1f;
+  --color-ink-3: #23272b;
+  --color-text: #f4f1e9;
+  --color-muted: #b4b7ba;
+  --color-honey: #efbf74;
   --color-rose: #f0647e;
   --color-violet: #5b4bd6;
   --color-ac: #3dd68c;
 
-  --radius-panel: 1.5rem;
-  --radius-card: 1.25rem;
+  --radius-panel: 1rem;
+  --radius-card: 0.875rem;
   --radius-code: 1rem;
-  --radius-button: 0.75rem;
+  --radius-button: 0.5rem;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -74,29 +74,24 @@
   mask-composite: exclude;
 }
 
-/* The one accent gradient, applied to text. */
 @utility text-accent {
-  background-image: linear-gradient(135deg, var(--color-honey), var(--color-rose));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--color-honey);
 }
 
-/* The one accent gradient, applied as a fill. */
 @utility bg-accent {
-  background-image: linear-gradient(135deg, var(--color-honey), var(--color-rose));
+  background-color: var(--color-honey);
 }
 
 /* Display type: Archivo pushed to its widest cut. */
 @utility type-display {
-  font-stretch: 125%;
+  font-stretch: 108%;
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 0.95;
 }
 
 @utility type-heading {
-  font-stretch: 112%;
+  font-stretch: 100%;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.1;
