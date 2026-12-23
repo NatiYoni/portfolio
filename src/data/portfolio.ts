@@ -56,6 +56,7 @@ export type Project = {
   repo: string;
   live?: string;
   featured?: boolean;
+  screenshot?: { src: string; alt: string };
 };
 
 export type Stat = { label: string; value: number; suffix?: string };
@@ -114,22 +115,18 @@ export const socialLinks: Link[] = [
 ];
 
 export const navItems = [
+  { label: "Projects", href: "#projects" },
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
   { label: "Competitive programming", href: "#competitive-programming" },
   { label: "Contact", href: "#contact" },
 ];
 
 export const hero = {
-  // These rotate in the hero headline. The first one is also the static
-  // fallback when the visitor prefers reduced motion. Keep them short so they
-  // fit on one line on a phone.
-  roles: ["Full-stack developer", "Backend engineer", "Competitive programmer", "Problem solver"],
-  intro:
-    "I build clean, well-structured backends in Go and Django, and I keep my thinking sharp on Codeforces and LeetCode.",
+  role: "Python backend developer and competitive programmer in Ethiopia.",
+  intro: "I build services in Go and Django and practise algorithms through A2SV and competitive programming.",
   primaryCta: { label: "View projects", href: "#projects" },
-  secondaryCta: { label: "Contact me", href: "#contact" },
+  secondaryCta: { label: "GitHub", href: links.github },
 };
 
 /** The code shown in the hero's judge card. Keep lines under 34 characters so they fit on mobile. */
@@ -223,8 +220,8 @@ export const skillGroups: SkillGroup[] = [
 ];
 
 export const projectsSection = {
-  title: "Projects",
-  lede: "Systems I've built, from an ERP to a webhook queue. Most of them run live.",
+  title: "Selected projects",
+  lede: "Explore the applications, try a demo, or read the implementation.",
   githubLabel: "See everything on GitHub",
 };
 
@@ -232,16 +229,20 @@ export const projects: Project[] = [
   {
     name: "StockFlow ERP",
     description:
-      "ERP for small manufacturers and traders: inventory with an immutable stock ledger, purchasing and sales with approvals, production runs, double-entry accounting, PDF invoices and a live dashboard fed by PostgreSQL LISTEN/NOTIFY.",
+      "An inventory and accounting system for a demo flour mill in Addis Ababa. Each warehouse movement is recorded in an immutable ledger, and approved transactions update the dashboard as soon as they commit.",
     tech: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "WebSockets", "Playwright"],
     repo: "https://github.com/NatiYoni/stockflow-erp",
     live: "https://stockflow-erp-delta.vercel.app",
     featured: true,
+    screenshot: {
+      src: "https://raw.githubusercontent.com/NatiYoni/stockflow-erp/8e586b530de71c68e26e1accbd97dd4dbc0ad3d4/docs/screenshots/dashboard.png",
+      alt: "StockFlow dashboard showing inventory and recent stock movements",
+    },
   },
   {
     name: "Hookline",
     description:
-      "Self-hostable webhook delivery in Go: signed Standard Webhooks, a Postgres-backed queue with leases, retries with backoff, dead letters and replay, integration-tested with 90% coverage. Its demo dashboard shows a flaky endpoint being retried and a dead delivery replayed.",
+      "A Go service that delivers webhooks even when an endpoint goes offline. PostgreSQL stores the event and queues its deliveries in one transaction. Workers retry failed attempts and keep a history for replay.",
     tech: ["Go", "PostgreSQL", "Docker", "GitHub Actions"],
     repo: "https://github.com/NatiYoni/hookline",
   },
@@ -256,7 +257,7 @@ export const projects: Project[] = [
   {
     name: "GI Build Supply",
     description:
-      "Website for a real construction-materials supplier: product catalogue for sand, gravel and aggregates, a machinery section and company pages.",
+      "A product catalogue for GI Technology. Contractors can browse sand, gravel and aggregates, then contact the supplier for a quote.",
     tech: ["React", "TypeScript", "Vite", "Tailwind CSS"],
     repo: "https://github.com/NatiYoni/gi-build-supply",
     live: "https://gi-build-supply.vercel.app/",
