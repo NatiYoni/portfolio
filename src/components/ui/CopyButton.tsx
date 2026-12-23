@@ -2,7 +2,6 @@
 
 import { LuCheck, LuCopy } from "react-icons/lu";
 import { useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/cn";
 
 type CopyButtonProps = {
   text: string;
@@ -56,11 +55,7 @@ export function CopyButton({ text, label, copiedLabel, className }: CopyButtonPr
       type="button"
       onClick={handleClick}
       aria-label={copied ? copiedLabel : label}
-      className={cn(
-        "glass inline-flex h-11 shrink-0 items-center gap-2 rounded-button px-4 text-sm font-medium text-text transition-colors duration-300 hover:border-white/20 hover:bg-white/[0.07]",
-        copied && "text-ac",
-        className,
-      )}
+      className={className ?? "copy-email"}
     >
       {copied ? <LuCheck className="size-4" aria-hidden="true" /> : <LuCopy className="size-4" aria-hidden="true" />}
       <span aria-live="polite">{copied ? copiedLabel : label}</span>

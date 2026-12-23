@@ -1,16 +1,8 @@
 # Natnael Yonas — portfolio
 
-Personal developer portfolio for [Natnael Yonas](https://github.com/NatiYoni), a backend developer and competitive programmer from Ethiopia. A single page with a hero, about, skills, projects, competitive programming and contact sections, built with a dark glassmorphism aesthetic and subtle motion.
+Personal developer portfolio for [Natnael Yonas](https://github.com/NatiYoni), a backend developer and competitive programmer from Ethiopia. The homepage pairs labeled coffee samples with a project index and StockFlow dashboard.
 
-![Screenshot of the portfolio hero](docs/screenshot.png)
-
-## Stack
-
-- [Next.js](https://nextjs.org/) (App Router, TypeScript, `src/` directory, `@/*` alias)
-- [Tailwind CSS](https://tailwindcss.com/) v4 with design tokens in `src/app/globals.css`
-- [Motion](https://motion.dev/) (`motion/react`) for scroll reveals, the hero sequence and hover micro-interactions
-- [react-icons](https://react-icons.github.io/react-icons/) for brand and UI icons
-- Archivo and JetBrains Mono via `next/font`
+![Portfolio homepage](docs/screenshot.png)
 
 ## Run locally
 
@@ -27,25 +19,11 @@ npm run start   # serve the production build
 npm run lint    # eslint
 ```
 
-## Edit the content
+## Edit the portfolio
 
-Everything shown on the page lives in **`src/data/portfolio.ts`**: name, links, hero roles, the code shown in the judge card, about paragraphs and quick facts, skill groups, projects, competitive programming profiles and stats, contact channels, footer text and SEO metadata. Change a value there and the site updates; no component edits are needed.
+Project descriptions, source links and profile information live in `src/data/portfolio.ts`. The page sections are composed in `src/app/page.tsx`, with the introduction and project list in `src/components/hero/Hero.tsx` and `src/components/sections/Projects.tsx`. Typography, colors and responsive layouts are in `src/app/globals.css`.
 
-Search the file for `TODO` to find the bits worth personalising first:
-
-- the About paragraphs and quick facts,
-- project descriptions that were written from repository names (for example Felix and GI Build Supply),
-- Codeforces and LeetCode figures, which were read from the public APIs when the site was built and will drift. Set a platform's `stats` to `[]` to hide its counters, or use `highlights` for badges and tracks instead.
-
-Icons are referenced by name (`icon: "python"`, `icon: "go"`, and so on). To add a new one, extend the `IconName` union in `src/data/portfolio.ts` and map it in `src/components/icons.tsx`.
-
-### Design tokens
-
-Colours, radii, fonts and the accent gradient are defined once in `src/app/globals.css` under `@theme`. The `glass`, `text-accent`, `bg-accent`, `type-display` and `type-heading` utilities are defined there as well.
-
-### Screenshot
-
-Replace `docs/screenshot.png` with a fresh capture whenever the design changes.
+The images in `public/work` are optimized copies of labeled [coffee training samples](https://github.com/NatiYoni/Coffee-quality-grading/tree/main/coffee-bean-defect/all_classification) and the [StockFlow dashboard](https://github.com/NatiYoni/stockflow-erp/blob/8e586b530de71c68e26e1accbd97dd4dbc0ad3d4/docs/screenshots/dashboard.png).
 
 ## Deploy to Vercel
 
@@ -54,18 +32,3 @@ Replace `docs/screenshot.png` with a fresh capture whenever the design changes.
 3. Deploy.
 
 The canonical URL used for Open Graph tags, `robots.txt` and `sitemap.xml` is derived from Vercel's production domain. If you attach a custom domain, set `NEXT_PUBLIC_SITE_URL` (for example `https://natnaelyonas.com`) in the project's environment variables so the metadata points at it.
-
-## Project structure
-
-```
-src/
-├── app/                # layout, page, global styles and metadata routes (icons, OG image, robots, sitemap)
-├── components/
-│   ├── hero/           # hero, rotating roles and the judge card
-│   ├── layout/         # navbar, section shell, aurora background, footer
-│   ├── sections/       # about, skills, projects, competitive programming, contact
-│   ├── ui/             # reusable primitives: glass card, reveal, magnetic button, counter, copy button
-│   └── icons.tsx       # icon name → react-icons mapping
-├── data/portfolio.ts   # all content
-└── lib/                # motion variants, media-query hooks, site URL helper
-```
